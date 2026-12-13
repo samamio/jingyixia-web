@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>练一练 · 静一下心</title>
+<meta name="description" content="今天，静一下。每天一个短练习，外加一个 7 天轻量计划。"/>
+<link rel="icon" href="logo/logo.svg" type="image/svg+xml"/>
+<link rel="stylesheet" href="assets/app.css"/>
+<script src="assets/core.js"></script>
+</head>
+<body class="jy-page">
+<div id="jy-shell"></div>
+
+<main class="jy-main">
+  <div class="jy-container" style="max-width:940px">
+
+    <div class="jy-fade" style="margin-bottom:24px">
+      <span class="jy-eyebrow">练一练</span>
+      <h1 class="jy-h1" style="margin-top:10px">今天，静一下。</h1>
+      <p class="jy-lead" style="margin-top:14px;max-width:52ch">每天给你留一个小练习，2～5 分钟。不做也没关系，明天还会在这里。</p>
+    </div>
+
+    <!-- 今日只推荐一个 -->
+    <section class="jy-hero jy-fade jy-fade-1">
+      <span class="jy-pill" id="dy-theme"></span>
+      <h2 class="jy-h2" style="margin-top:18px" id="dy-title"></h2>
+      <p class="jy-lead" style="margin-top:12px;max-width:46ch" id="dy-desc"></p>
+      <div class="jy-btn-row" style="margin-top:26px">
+        <button class="jy-btn jy-btn-primary jy-btn-lg" id="dy-cta" type="button">开始练习 <span id="dy-arrow"></span></button>
+        <span class="jy-tiny" id="dy-meta"></span>
+      </div>
+    </section>
+
+    <!-- 7 天计划 -->
+    <section class="jy-section">
+      <div class="jy-section-head">
+        <div><span class="jy-eyebrow">轻量计划</span><h2 class="jy-h2" style="margin-top:8px" id="pg-title"></h2></div>
+        <span class="jy-tiny" id="pg-progress"></span>
+      </div>
+      <div class="jy-card jy-fade jy-fade-2">
+        <p class="jy-muted" id="pg-desc"></p>
+        <div class="jy-progress" style="margin-top:16px"><span id="pg-bar" style="width:0%"></span></div>
+        <div class="jy-list" id="pg-list" style="margin-top:22px"></div>
+        <div class="jy-btn-row" style="margin-top:22px">
+          <button class="jy-btn jy-btn-primary" id="pg-cta" type="button">开始今天这一步 <span id="pg-arrow"></span></button>
+          <span class="jy-tiny">中断了可以继续，不用从第一天重来。</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="jy-section">
+      <div class="jy-card-soft" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+        <span id="wk-icon" style="color:var(--primary)"></span>
+        <p class="jy-muted" style="flex:1;min-width:200px">想按目标或时长自己挑，可以去工具页看看；也可以直接回首页，让我帮你选。</p>
+        <a class="jy-btn jy-btn-quiet" href="tools.html">看看全部工具 <span id="wk-arrow"></span></a>
+      </div>
+    </section>
+
+    <div id="jy-footer"></div>
+  </div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var J = window.JY21;
+  document.getElementById('jy-shell').innerHTML = J.shell({ active: 'practice', title: '练一练' });
+  document.getElementById('jy-footer').innerHTML = J.footer();
+  document.getElementById('dy-arrow').innerHTML = J.icon('arrow', 19);
+  document.getElementById('pg-arrow').innerHTML = J.icon('arrow', 18);
+  document.getElementById('wk-arrow').innerHTML = J.icon('arrow', 16);
+  document.getElementById('wk-icon').innerHTML = J.icon('calendar', 22);
+
+  /* 今日练习：每天更换，不强迫完成 */
+  var daily = J.getDaily();
+  var de = J.getExercise(daily.id) || J.getExercise('senses');
+  document.getElementById('dy-theme').textContent = '今日主题 · ' + daily.theme;
+  document.getElementById('dy-title').textContent = '今日练习：' + de.name;
+  document.getElementById('dy-desc').textContent = daily.reason + ' 今天给自己 ' + de.minutes + ' 分钟。';
+  document.getElementById('dy-meta').textContent = '预计 ' + de.minutes + ' 分钟 · 可随时退出';
+  document.getElementById('dy-cta').addEventListener('click', function () { location.href = J.exerciseUrl(daily.id); });
+
+  /* 7 天计划：只有一个，不设失败、不要求连续打卡 */
+  var P = J.PROGRAM;
+  document.getElementById('pg-title').textContent = P.name;
+  document.getElementById('pg-desc').textContent = P.desc;
+
+  function renderProgram() {
+    var prog = J.programProgress();
+    document.getElementById('pg-progress').textContent = prog.joined ? ('已完成 ' + prog.done + ' / ' + prog.total + ' 天') : '还没开始';
+    document.getElementById('pg-bar').style.width = Math.round(prog.done / prog.total * 100) + '%';
+    var list = document.getElementById('pg-list');
+    list.innerHTML = P.days.map(function (d) {
+      var e = J.getExercise(d.ex);
+      var done = !!J.getProgram().done[d.day];
+      var current = !done && d.day === prog.current && !prog.finished;
+      return '<a class="jy-list-item" href="' + J.exerciseUrl(d.ex, { day: d.day }) + '">' +
+        '<span class="jy-tile-icon">' + J.icon(done ? 'check' : (e ? e.icon : 'spa'), 20) + '</span>' +
+        '<span class="jy-list-main"><span class="jy-list-title">Day ' + d.day + ' · ' + J.esc(d.theme) + '</span>' +
+        '<span class="jy-list-sub">' + J.esc(e ? e.name : '') + ' · 约 ' + (e ? e.minutes : 3) + ' 分钟</span></span>' +
+        (done ? '<span class="jy-pill">已完成</span>' : current ? '<span class="jy-pill">今天</span>' : '<span class="jy-tiny">未开始</span>') +
+        '</a>';
+    }).join('');
+    var cta = document.getElementById('pg-cta');
+    var day = P.days[prog.current - 1];
+    if (prog.finished) {
+      cta.textContent = '都做完了，再随便练一次';
+      cta.onclick = function () { location.href = J.exerciseUrl('senses'); };
+    } else {
+      cta.innerHTML = '开始 Day ' + prog.current + '<span>' + J.icon('arrow', 18) + '</span>';
+      cta.onclick = function () { J.joinProgram(); location.href = J.exerciseUrl(day.ex, { day: day.day }); };
+    }
+  }
+  renderProgram();
+
+  // 从练习页带 ?day=N 返回时，靠练习完成记录自动结算（见 exercise.js 的 program 钩子）
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>工具 · 静一下心</title>
+<meta name="description" content="按你现在想解决的感觉，找到对应的练习。"/>
+<link rel="icon" href="logo/logo.svg" type="image/svg+xml"/>
+<link rel="stylesheet" href="assets/app.css"/>
+<script src="assets/core.js"></script>
+</head>
+<body class="jy-page">
+<div id="jy-shell"></div>
+
+<main class="jy-main">
+  <div class="jy-container">
+
+    <div class="jy-fade" style="margin-bottom:26px">
+      <span class="jy-eyebrow">工具</span>
+      <h1 class="jy-h1" style="margin-top:10px;max-width:20ch">现在，想让自己怎么样？</h1>
+      <p class="jy-lead" style="margin-top:14px;max-width:52ch">不用懂心理学术语。选一个你此刻最想要的感觉，下面就是对应的练习。</p>
+    </div>
+
+    <div class="jy-grid jy-grid-2" id="cat-grid"></div>
+
+    <section class="jy-section" id="detail-section" hidden>
+      <div class="jy-section-head">
+        <div>
+          <span class="jy-pill" id="dt-pill"></span>
+          <h2 class="jy-h2" id="dt-title" style="margin-top:12px"></h2>
+          <p class="jy-muted" id="dt-desc"></p>
+        </div>
+        <button class="jy-btn jy-btn-quiet" id="dt-close" type="button">收起</button>
+      </div>
+      <div class="jy-grid jy-grid-3" id="dt-grid"></div>
+    </section>
+
+    <section class="jy-section">
+      <div class="jy-card-soft" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+        <span id="sc-icon" style="color:var(--primary)"></span>
+        <p class="jy-muted" style="flex:1;min-width:200px">每个练习都有简短的原理说明和来源，放在练习详情里，不在这里堆叠理论。</p>
+        <a class="jy-btn jy-btn-quiet" href="science.html">看科学依据 <span id="sc-arrow"></span></a>
+      </div>
+    </section>
+
+    <div id="jy-footer"></div>
+  </div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var J = window.JY21;
+  document.getElementById('jy-shell').innerHTML = J.shell({ active: 'tools', title: '工具' });
+  document.getElementById('jy-footer').innerHTML = J.footer();
+  document.getElementById('sc-icon').innerHTML = J.icon('book', 22);
+  document.getElementById('sc-arrow').innerHTML = J.icon('arrow', 16);
+
+  var grid = document.getElementById('cat-grid');
+  grid.innerHTML = J.CATEGORIES.map(function (c) {
+    return '<button class="jy-tile jy-fade" type="button" data-k="' + c.key + '" aria-label="' + J.esc(c.name) + '">' +
+      '<span class="jy-tile-icon">' + J.icon(c.icon, 23) + '</span>' +
+      '<span class="jy-h3">' + J.esc(c.name) + '</span>' +
+      '<span class="jy-muted">' + J.esc(c.desc) + '</span>' +
+      '<span class="jy-tile-meta">' + J.icon('clock', 14) + c.ids.length + ' 个练习 · 2～5 分钟' +
+      '<span class="jy-tile-arrow">' + J.icon('chevron', 20) + '</span></span></button>';
+  }).join('');
+
+  var section = document.getElementById('detail-section');
+  var dtGrid = document.getElementById('dt-grid');
+
+  function openCat(key) {
+    var c = J.CATEGORIES.filter(function (x) { return x.key === key; })[0];
+    if (!c) return;
+    document.getElementById('dt-pill').textContent = c.name;
+    document.getElementById('dt-title').textContent = c.name;
+    document.getElementById('dt-desc').textContent = c.desc;
+    dtGrid.innerHTML = c.ids.map(function (id) {
+      var e = J.getExercise(id);
+      if (!e) return '';
+      return '<a class="jy-tile" href="' + J.exerciseUrl(id) + '">' +
+        '<span class="jy-tile-icon">' + J.icon(e.icon, 23) + '</span>' +
+        '<span class="jy-h3">' + J.esc(e.name) + '</span>' +
+        '<span class="jy-muted">' + J.esc(e.tagline || '') + '</span>' +
+        '<span class="jy-tile-meta">' + J.icon('clock', 14) + '约 ' + e.minutes + ' 分钟' +
+        '<span class="jy-tile-arrow">' + J.icon('arrow', 20) + '</span></span></a>';
+    }).join('');
+    section.hidden = false;
+    Array.prototype.forEach.call(grid.querySelectorAll('.jy-tile'), function (b) {
+      b.style.borderColor = (b.getAttribute('data-k') === key) ? 'var(--primary-container)' : '';
+    });
+    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  Array.prototype.forEach.call(grid.querySelectorAll('.jy-tile'), function (btn) {
+    btn.addEventListener('click', function () { openCat(btn.getAttribute('data-k')); });
+  });
+  document.getElementById('dt-close').addEventListener('click', function () {
+    section.hidden = true;
+    Array.prototype.forEach.call(grid.querySelectorAll('.jy-tile'), function (b) { b.style.borderColor = ''; });
+  });
+
+  // 深链：tools.html#calm 等
+  var hash = location.hash.slice(1);
+  if (hash && J.CATEGORIES.some(function (c) { return c.key === hash; })) openCat(hash);
+})();
+</script>
+</body>
+</html>

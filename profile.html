@@ -2,201 +2,163 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>静一下心 · 个人中心</title>
-<link rel="icon" href="assets/logo.png"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
-<link rel="stylesheet" href="assets/styles.css"/>
-<script src="assets/nav.js"></script>
-<script src="https://cdn.tailwindcss.com"></script>
-<script src="assets/tailwind-setup.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>我的变化 · 静一下心</title>
+<meta name="description" content="看得到自己做过什么，也知道哪些方法适合自己。"/>
+<link rel="icon" href="logo/logo.svg" type="image/svg+xml"/>
+<link rel="stylesheet" href="assets/app.css"/>
+<script src="assets/core.js"></script>
 </head>
-<body class="bg-background font-body-md text-body-md text-on-surface antialiased">
-<aside class="jy-sidebar fixed left-0 top-0 h-screen w-72 bg-surface-container-lowest/80 backdrop-blur-xl z-50 flex flex-col justify-between p-container-padding shadow-[0_1px_12px_rgba(28,107,80,0.05)]">
-  <div class="flex flex-col gap-stack-gap">
-    <div class="flex items-center gap-stack-gap px-card-inner-padding py-2">
-      <img alt="静一下心 品牌标志" class="h-8 w-auto object-contain" src="assets/logo.png"/>
-      <div class="flex flex-col"><span class="font-headline-md text-body-lg text-primary tracking-tight font-semibold">静一下心</span><span class="font-label-md text-label-md text-on-surface-variant opacity-80 text-[12px] leading-tight">科学缓解焦虑</span></div>
+<body class="jy-page">
+<div id="jy-shell"></div>
+
+<main class="jy-main">
+  <div class="jy-container">
+
+    <div class="jy-fade" style="margin-bottom:26px">
+      <span class="jy-eyebrow">我的</span>
+      <h1 class="jy-h1" style="margin-top:10px">我的变化</h1>
+      <p class="jy-lead" style="margin-top:14px;max-width:54ch">这里只放你真实做过、真实反馈过的内容。不推测你的状态，也不给你打分。</p>
     </div>
-    <div class="h-[1px] w-full bg-surface-container-high/60 my-1"></div>
-    <nav class="flex flex-col gap-1" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-full">
-      <a class="nav-link flex items-center gap-3 px-card-inner-padding py-3 rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="overview" href="index.html"><span class="material-symbols-outlined text-[20px]">cottage</span><span class="font-label-md text-label-md">首页</span></a>
-      <a class="nav-link flex items-center gap-3 px-card-inner-padding py-3 rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="toolbox" href="toolbox.html"><span class="material-symbols-outlined text-[20px]">self_improvement</span><span class="font-label-md text-label-md">疗愈工具箱</span></a>
-      <a class="nav-link flex items-center gap-3 px-card-inner-padding py-3 rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="mood-and-insights" href="mood.html"><span class="material-symbols-outlined text-[20px]">auto_graph</span><span class="font-label-md text-label-md">情绪日志</span></a>
-      <a class="nav-link flex items-center gap-3 px-card-inner-padding py-3 rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="science-basis" href="science.html"><span class="material-symbols-outlined text-[20px]">psychology</span><span class="font-label-md text-label-md">科学依据</span></a>
-      <a class="nav-link flex items-center gap-3 px-card-inner-padding py-3 rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="knowledge" href="knowledge.html"><span class="material-symbols-outlined text-[20px]">menu_book</span><span class="font-label-md text-label-md">焦虑知识库</span></a>
-      <a class="nav-link flex items-center gap-3 px-card-inner-padding py-3 rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="assessment" href="assessment.html"><span class="material-symbols-outlined text-[20px]">quiz</span><span class="font-label-md text-label-md">权威自测</span></a>
-      <a class="nav-link flex items-center gap-3 px-card-inner-padding py-3 rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="safety" href="safety.html"><span class="material-symbols-outlined text-[20px]">support_agent</span><span class="font-label-md text-label-md">安全与帮助</span></a>
-    </nav>
-  </div>
-  <div class="flex flex-col gap-stack-gap">
-    <div class="h-[1px] w-full bg-surface-container-high/60"></div>
-    <nav class="flex flex-col gap-1" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-full">
-      <a class="nav-link flex items-center gap-3 px-card-inner-padding py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="compliance-privacy" href="privacy.html"><span class="material-symbols-outlined text-[20px]">verified_user</span><span class="font-label-md text-label-md">隐私与合规</span></a>
-      <a class="nav-link flex items-center gap-3 px-card-inner-padding py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="profile" href="profile.html"><span class="material-symbols-outlined text-[20px]">account_circle</span><span class="font-label-md text-label-md">个人中心</span></a>
-    </nav>
-    <div class="px-card-inner-padding py-2 flex items-center justify-between text-on-surface-variant/60 font-label-md text-[12px]"><span>心境平伏 呼吸自然</span><span class="material-symbols-outlined text-[16px] text-primary">spa</span></div>
-  </div>
-</aside>
-<div class="jy-main-wrap pl-72">
-<header class="jy-header fixed top-0 left-72 right-0 h-16 bg-surface/75 backdrop-blur-xl shadow-[0_1px_8px_rgba(28,107,80,0.03)] z-40 flex items-center justify-between px-section-gap">
-  <div class="flex items-center gap-stack-gap">
-    <a href="index.html" onclick="if(window.JY&amp;&amp;JY.goBack){JY.goBack(event);}else{location.href='index.html';}" class="group flex items-center justify-center w-9 h-9 -ml-2 mr-1 rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-primary transition-all" aria-label="返回上一级" title="返回"><span class="material-symbols-outlined text-[22px]">arrow_back</span></a>
-    <img alt="静一下心 品牌标志" class="h-8 w-auto object-contain" src="assets/logo.png"/>
-    <span class="font-headline-md text-body-md text-on-surface font-medium hidden sm:inline">静一下心</span>
-  </div>
-  <div class="flex items-center gap-4">
-    <div class="flex items-center bg-surface-container-low px-4 py-1.5 rounded-full text-on-surface-variant"><span class="material-symbols-outlined text-[18px] text-primary mr-2">spa</span><span class="font-label-md text-label-md text-on-surface-variant">身心处于平缓状态</span></div>
-  </div>
-</header>
-<main class="w-full pt-16 bg-surface min-h-screen px-section-gap py-container-padding">
-  <div class="flex flex-col w-full">
-    <div class="mb-section-gap">
-      <h1 class="font-headline-lg text-headline-lg text-on-surface">个人中心</h1>
-      <p class="font-body-md text-body-md text-on-surface-variant text-sm mt-1">查看你的练习轨迹与偏好，所有数据均仅存于本设备。</p>
-    </div>
-    <!-- Profile header -->
-    <section class="rounded-lg bg-surface-container-lowest p-card-inner-padding shadow-[0_12px_36px_rgba(28,107,80,0.05)] flex items-center gap-4 mb-section-gap relative overflow-hidden">
-      <div class="absolute -right-8 -top-8 w-40 h-40 bg-primary-container/20 rounded-full blur-2xl pointer-events-none"></div>
-      <div class="w-16 h-16 rounded-full bg-primary flex items-center justify-center text-on-primary shrink-0"><span class="material-symbols-outlined text-[32px]">spa</span></div>
-      <div class="flex flex-col">
-        <span class="font-headline-md text-headline-md text-on-surface font-semibold">状态概览</span>
-        <span class="font-label-md text-label-md text-on-surface-variant text-sm">所有数据均仅存于本设备</span>
+
+    <section class="jy-card jy-fade jy-fade-1">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px">
+        <span class="jy-tile-icon" id="i-practice"></span><h2 class="jy-h2">我的练习</h2>
+      </div>
+      <div class="jy-stats-row">
+        <div class="jy-stat"><span class="jy-stat-num" id="st-count">0</span><span class="jy-stat-label">累计完成次数</span></div>
+        <div class="jy-stat"><span class="jy-stat-num" id="st-minutes">0</span><span class="jy-stat-label">累计分钟</span></div>
+        <div class="jy-stat"><span class="jy-stat-num" id="st-feedback">0</span><span class="jy-stat-label">反馈好一点次数</span></div>
+      </div>
+      <div style="margin-top:26px">
+        <p class="jy-h3" style="margin-bottom:6px">最近 7 天</p>
+        <p class="jy-tiny" style="margin-bottom:14px">只统计你主动完成或主动记录的内容，不根据使用次数推断焦虑程度。</p>
+        <div class="jy-dots" id="st-dots"></div>
       </div>
     </section>
 
-    <!-- 认识自己 · 状态中心（与小程序 self 页对齐） -->
-    <section class="rounded-lg bg-surface-container-lowest p-card-inner-padding shadow-[0_12px_36px_rgba(28,107,80,0.05)] mb-section-gap">
-      <div class="flex items-center gap-2 mb-1"><span class="material-symbols-outlined text-primary">insights</span><h3 class="font-headline-md text-body-md text-on-surface font-semibold">认识自己 · 状态中心</h3></div>
-      <p class="font-label-md text-label-md text-on-surface-variant text-xs mb-4">圆点表示你近期的状态趋势，<strong class="text-on-surface">是个人状态可视化，不是医学评分</strong>。在 App 内会随你的记录与自测累积；网页版为示例展示。</p>
-      <div id="dim-dots" class="grid grid-cols-5 gap-3"></div>
-      <div class="mt-4 rounded-DEFAULT bg-surface-container-low px-4 py-3 flex items-center justify-between">
-        <span class="font-body-md text-body-md text-on-surface-variant text-sm">想看更完整的状态报告？</span>
-        <a href="assessment.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-container/50 text-primary font-label-md text-label-md font-semibold hover:bg-primary-container transition-all"><span class="material-symbols-outlined text-[18px]">quiz</span>做权威自测</a>
+    <section class="jy-section">
+      <div class="jy-section-head"><h2 class="jy-h2">对我有效的方法</h2><span class="jy-tiny" id="mt-note"></span></div>
+      <div id="mt-list"></div>
+      <p class="jy-tiny" style="margin-top:12px">这些数据只表示你的主观反馈，不代表临床疗效。</p>
+    </section>
+
+    <section class="jy-section">
+      <div class="jy-section-head"><h2 class="jy-h2">最近的我</h2></div>
+      <div class="jy-card">
+        <p class="jy-muted" id="rc-desc"></p>
+        <div class="jy-list" id="rc-list" style="margin-top:18px"></div>
       </div>
     </section>
 
-    <!-- Stats -->
-    <div class="grid grid-cols-3 gap-4 mb-section-gap">
-      <div class="rounded-lg bg-surface-container-lowest p-card-inner-padding shadow-[0_12px_36px_rgba(28,107,80,0.05)] text-center">
-        <span id="stat-days" class="font-headline-md text-headline-md text-primary font-bold block">0</span>
-        <span class="font-label-md text-label-md text-on-surface-variant text-xs">累计练习天数</span>
-      </div>
-      <div class="rounded-lg bg-surface-container-lowest p-card-inner-padding shadow-[0_12px_36px_rgba(28,107,80,0.05)] text-center">
-        <span id="stat-count" class="font-headline-md text-headline-md text-secondary font-bold block">0</span>
-        <span class="font-label-md text-label-md text-on-surface-variant text-xs">完成练习次数</span>
-      </div>
-      <div class="rounded-lg bg-surface-container-lowest p-card-inner-padding shadow-[0_12px_36px_rgba(28,107,80,0.05)] text-center">
-        <span id="stat-streak" class="font-headline-md text-headline-md text-primary font-bold block">0</span>
-        <span class="font-label-md text-label-md text-on-surface-variant text-xs">连续打卡天数</span>
-      </div>
-    </div>
-
-    <!-- Effective methods -->
-    <section class="rounded-lg bg-surface-container-lowest p-card-inner-padding shadow-[0_12px_36px_rgba(28,107,80,0.05)] mb-section-gap">
-      <div class="flex items-center gap-2 mb-4"><span class="material-symbols-outlined text-primary">auto_awesome</span><h3 class="font-headline-md text-body-md text-on-surface font-semibold">过去对我有效的方法</h3></div>
-      <div id="methods-empty" class="hidden rounded-DEFAULT bg-surface-container-low px-4 py-6 text-center">
-        <span class="font-label-md text-label-md text-on-surface-variant text-sm">还没有练习记录——先去 <a href="toolbox.html" class="text-primary underline">疗愈工具箱</a> 试试，第一次会出现在这里。</span>
-      </div>
-      <div id="methods-list" class="flex flex-col gap-3"></div>
-    </section>
-
-    <!-- Settings -->
-    <section class="rounded-lg bg-surface-container-lowest p-card-inner-padding shadow-[0_12px_36px_rgba(28,107,80,0.05)]">
-      <h3 class="font-headline-md text-body-md text-on-surface font-semibold mb-3">设置</h3>
-      <div class="flex flex-col">
-        <div class="flex items-center justify-between py-3 border-b border-surface-container-low">
-          <div class="flex items-center gap-3"><span class="material-symbols-outlined text-on-surface-variant">lock</span><span class="font-body-md text-body-md text-on-surface">本地端到端加密</span></div>
-          <button id="enc-toggle" class="w-12 h-7 rounded-full bg-primary relative transition-colors" aria-pressed="true"><span class="absolute right-1 top-1 w-5 h-5 rounded-full bg-white transition-all"></span></button>
+    <section class="jy-section">
+      <div class="jy-section-head"><h2 class="jy-h2">我的自测</h2></div>
+      <div class="jy-card" style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+        <span class="jy-tile-icon" id="as-icon"></span>
+        <div style="flex:1;min-width:220px">
+          <p class="jy-h3">GAD-7 · PHQ-9 · ISI</p>
+          <p class="jy-muted" style="margin-top:4px">沿用原有权威量表，结果提供历史对比。这是筛查和自我了解，不是医学诊断。</p>
         </div>
-        <a href="breathing-space.html" class="flex items-center justify-between py-3 border-b border-surface-container-low hover:bg-surface-container-low/50 transition-colors"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-on-surface-variant">tune</span><span class="font-body-md text-body-md text-on-surface">练习偏好</span></div><span class="material-symbols-outlined text-on-surface-variant">chevron_right</span></a>
-        <a href="assessment.html" class="flex items-center justify-between py-3 border-b border-surface-container-low hover:bg-surface-container-low/50 transition-colors"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-on-surface-variant">quiz</span><span class="font-body-md text-body-md text-on-surface">我的自测记录</span></div><span class="material-symbols-outlined text-on-surface-variant">chevron_right</span></a>
-        <a href="privacy.html" class="flex items-center justify-between py-3 hover:bg-surface-container-low/50 transition-colors"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-on-surface-variant">verified_user</span><span class="font-body-md text-body-md text-on-surface">隐私与合规</span></div><span class="material-symbols-outlined text-on-surface-variant">chevron_right</span></a>
+        <a class="jy-btn jy-btn-ghost" href="assessment.html">去做自测 <span id="as-arrow"></span></a>
+      </div>
+      <div id="as-history" style="margin-top:14px"></div>
+    </section>
+
+    <section class="jy-section">
+      <div class="jy-card-soft">
+        <div style="display:flex;align-items:center;gap:10px"><span id="pv-icon" style="color:var(--primary)"></span><p class="jy-h3">数据与隐私</p></div>
+        <p class="jy-muted" style="margin-top:10px">所有记录只保存在这台设备的浏览器里，不会自动跨设备同步。换设备、清理浏览器数据都会让记录消失。你可以随时清除全部个人数据。</p>
+        <div class="jy-btn-row" style="margin-top:16px">
+          <button class="jy-btn jy-btn-ghost" id="pv-clear" type="button">清除全部个人数据</button>
+          <a class="jy-btn jy-btn-quiet" href="privacy.html">隐私与合规</a>
+        </div>
       </div>
     </section>
+
+    <div id="jy-footer"></div>
   </div>
 </main>
+
+<div class="jy-modal" id="clear-modal" role="dialog" aria-modal="true" aria-labelledby="cm-title">
+  <div class="jy-modal-card">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+      <span class="jy-tile-icon" id="cm-icon"></span><h2 class="jy-h3" id="cm-title" style="flex:1">清除全部个人数据</h2>
+      <button class="jy-icon-btn" id="cm-close" type="button" aria-label="关闭"></button>
+    </div>
+    <p class="jy-lead">将删除练习记录、反馈、情绪日志、自测结果与 7 天计划进度，且无法恢复。此操作只影响本设备。</p>
+    <div class="jy-btn-row" style="margin-top:24px">
+      <button class="jy-btn jy-btn-primary" id="cm-ok" type="button">确认清除</button>
+      <button class="jy-btn jy-btn-quiet" id="cm-cancel" type="button">再想想</button>
+    </div>
+  </div>
 </div>
+
 <script>
-  // 个人中心：基于本机真实记录渲染状态 + 统计 + 有效方法。
-  // 数据来源：JY.getStats() 读 jy_practice_log / jy_mood_log / jy_assess_history。
-  (function renderProfile(){
-    var stats = (window.JY && JY.getStats) ? JY.getStats() : null;
-    if(!stats) return;
+(function () {
+  'use strict';
+  var J = window.JY21;
+  document.getElementById('jy-shell').innerHTML = J.shell({ active: 'profile', title: '我的变化' });
+  document.getElementById('jy-footer').innerHTML = J.footer();
+  document.getElementById('i-practice').innerHTML = J.icon('chart', 22);
+  document.getElementById('as-icon').innerHTML = J.icon('quiz', 22);
+  document.getElementById('as-arrow').innerHTML = J.icon('arrow', 18);
+  document.getElementById('pv-icon').innerHTML = J.icon('lock', 20);
+  document.getElementById('cm-icon').innerHTML = J.icon('trash', 22);
+  document.getElementById('cm-close').innerHTML = J.icon('close', 20);
 
-    // 1) 顶部三张统计卡
-    function setText(id, v){ var el = document.getElementById(id); if(el) el.textContent = String(v); }
-    setText('stat-days', stats.practiceDays);
-    setText('stat-count', stats.practiceCount);
-    setText('stat-streak', stats.streak);
+  var s = J.getStats();
 
-    // 2) 五维状态圆点
-    var dotsEl = document.getElementById('dim-dots');
-    if(dotsEl){
-      dotsEl.innerHTML = '';
-      var ICONS = { anxiety:'psychology', sleep:'bedtime', mood:'mood', energy:'bolt', stress:'waves' };
-      stats.dims.forEach(function(d){
-        var cell = document.createElement('div');
-        cell.className = 'flex flex-col items-center gap-2';
-        var size = 56;
-        if(d.level == null){
-          cell.innerHTML =
-            '<div class="w-14 h-14 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant/60"><span class="material-symbols-outlined text-[20px]">'+(ICONS[d.key]||'help')+'</span></div>'+
-            '<span class="font-label-md text-label-md text-on-surface text-sm">'+d.label+'</span>'+
-            '<span class="font-label-md text-label-md text-on-surface-variant text-[11px]">暂无数据</span>';
-        } else {
-          cell.innerHTML =
-            '<div class="relative w-14 h-14 rounded-full bg-surface-container-low flex items-center justify-center">'+
-              '<div class="rounded-full bg-primary" style="width:'+(size*d.level/100)+'px;height:'+(size*d.level/100)+'px;opacity:0.85"></div>'+
-            '</div>'+
-            '<span class="font-label-md text-label-md text-on-surface text-sm">'+d.label+'</span>'+
-            '<span class="font-label-md text-label-md text-on-surface-variant text-[11px]">'+d.level+'%</span>';
-        }
-        dotsEl.appendChild(cell);
-      });
-    }
+  document.getElementById('st-count').textContent = String(s.count);
+  document.getElementById('st-minutes').textContent = String(s.minutes);
+  document.getElementById('st-feedback').textContent = String(s.positiveCount);
+  document.getElementById('st-dots').innerHTML = s.dots.map(function (d) {
+    return '<div class="jy-dot-col"><span class="jy-dot' + (d.has ? ' has' : '') + (d.today ? ' today' : '') + '">' +
+      (d.count > 0 ? d.count : '') + '</span><span class="jy-dot-label">' + J.esc(d.label) + '</span></div>';
+  }).join('');
 
-    // 3) 有效方法（按练习次数倒序；空数据时显示空提示）
-    var listEl = document.getElementById('methods-list');
-    var emptyEl = document.getElementById('methods-empty');
-    if(listEl){
-      if(!stats.methods.length){
-        if(emptyEl) emptyEl.classList.remove('hidden');
-        listEl.classList.add('hidden');
-      } else {
-        if(emptyEl) emptyEl.classList.add('hidden');
-        listEl.classList.remove('hidden');
-        listEl.innerHTML = '';
-        stats.methods.forEach(function(m){
-          var row = document.createElement('div');
-          row.className = 'flex items-center justify-between bg-surface-container-low rounded-DEFAULT px-4 py-3';
-          var icon = (window.JY && JY.TOOL_ICON && JY.TOOL_ICON[m.key]) || 'self_improvement';
-          row.innerHTML =
-            '<div class="flex items-center gap-3">'+
-              '<span class="w-9 h-9 rounded-full bg-primary-container/50 flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[20px]">'+icon+'</span></span>'+
-              '<span class="font-body-md text-body-md text-on-surface">'+m.label+'</span>'+
-            '</div>'+
-            '<span class="font-label-md text-label-md text-on-surface-variant text-sm">共 '+m.count+' 次练习</span>';
-          listEl.appendChild(row);
-        });
-      }
-    }
-  })();
+  var methods = s.methods.filter(function (m) { return m.better > 0; });
+  document.getElementById('mt-note').textContent = s.positiveRate == null ? '还没有反馈记录' : ('正向反馈比例 ' + s.positiveRate + '%');
+  document.getElementById('mt-list').innerHTML = methods.length
+    ? '<div class="jy-list">' + methods.map(function (m) {
+        var e = J.getExercise(m.id);
+        return '<a class="jy-list-item" href="' + J.exerciseUrl(m.id) + '">' +
+          '<span class="jy-tile-icon">' + J.icon(e ? e.icon : 'spa', 20) + '</span>' +
+          '<span class="jy-list-main"><span class="jy-list-title">' + J.esc(m.name) + '</span>' +
+          '<span class="jy-list-sub">最近使用 ' + m.total + ' 次，其中 ' + m.better + ' 次反馈好了一些</span></span>' +
+          '<span class="jy-pill">再试一次</span></a>';
+      }).join('') + '</div>'
+    : '<div class="jy-card jy-empty">' + J.icon('spa', 34) + '<p class="jy-lead">还没有足够反馈</p><p class="jy-muted" style="margin-top:6px">做完练习后点一下感受，这里会慢慢长出适合你的方法。</p><a class="jy-btn jy-btn-ghost" style="margin-top:18px" href="index.html">去做一次练习</a></div>';
 
-  (function profileToggle(){
-    const t = document.getElementById('enc-toggle');
-    if(!t) return;
-    t.addEventListener('click', () => {
-      const on = t.getAttribute('aria-pressed') === 'true';
-      t.setAttribute('aria-pressed', String(!on));
-      if(on){ t.classList.remove('bg-primary'); t.classList.add('bg-surface-variant'); t.querySelector('span').classList.remove('right-1'); t.querySelector('span').classList.add('left-1'); }
-      else { t.classList.add('bg-primary'); t.classList.remove('bg-surface-variant'); t.querySelector('span').classList.add('right-1'); t.querySelector('span').classList.remove('left-1'); }
-    });
-  })();
-  (function(){ const cur=location.pathname.split('/').pop()||'profile.html'; const map={'index.html':'overview','toolbox.html':'toolbox','breathing-space.html':'breathing-space','mood.html':'mood-and-insights','science.html':'science-basis','knowledge.html':'knowledge','assessment.html':'assessment','safety.html':'safety','privacy.html':'compliance-privacy','profile.html':'profile'}; const ap=map[cur]; document.querySelectorAll('aside nav a.nav-link').forEach(a=>{ if(a.dataset.path===ap){ a.classList.add('bg-primary-container','text-on-primary-container','font-semibold'); a.classList.remove('text-on-surface-variant'); a.setAttribute('aria-current','page'); } }); })();
+  var moods = J.load(J.KEYS.legacyMood, []); if (!Array.isArray(moods)) moods = [];
+  var assess = J.load(J.KEYS.legacyAssess, []); if (!Array.isArray(assess)) assess = [];
+  var rows = [];
+  if (moods.length) rows.push({ icon: 'chart', title: '情绪日志', sub: '已记录 ' + moods.length + ' 条', href: 'mood.html' });
+  if (s.feedbackCount) rows.push({ icon: 'smile', title: '练习反馈', sub: s.feedbackCount + ' 次反馈，其中 ' + s.positiveCount + ' 次好一点了', href: 'profile.html' });
+  if (s.count) rows.push({ icon: 'calendar', title: '练习记录', sub: '累计完成 ' + s.count + ' 次，' + s.activeDays + ' 天有记录', href: 'profile.html' });
+  if (assess.length) rows.push({ icon: 'quiz', title: '自测结果', sub: '已有 ' + assess.length + ' 条记录', href: 'assessment.html' });
+  document.getElementById('rc-desc').textContent = rows.length
+    ? '下面是你真实留下的记录。数据不足时这里不会生成任何状态分析。'
+    : '还没有足够的记录。随着使用，这里会慢慢出现你自己的变化，不会凭空生成分析。';
+  document.getElementById('rc-list').innerHTML = rows.length
+    ? rows.map(function (r) { return '<a class="jy-list-item" href="' + r.href + '"><span class="jy-tile-icon">' + J.icon(r.icon, 20) + '</span><span class="jy-list-main"><span class="jy-list-title">' + J.esc(r.title) + '</span><span class="jy-list-sub">' + J.esc(r.sub) + '</span></span><span class="jy-tile-arrow">' + J.icon('chevron', 20) + '</span></a>'; }).join('')
+    : '<div class="jy-empty">' + J.icon('leaf', 34) + '<p class="jy-muted">先去做一次练习就好。</p></div>';
+
+  var ah = document.getElementById('as-history');
+  if (assess.length) {
+    var last = assess.slice(-5).reverse();
+    ah.innerHTML = '<div class="jy-list">' + last.map(function (a) {
+      return '<div class="jy-list-item"><span class="jy-tile-icon">' + J.icon('quiz', 20) + '</span><span class="jy-list-main"><span class="jy-list-title">' + J.esc(a.type || '自测') + ' · ' + J.esc(String(a.score == null ? '—' : a.score)) + ' 分</span><span class="jy-list-sub">' + J.esc(a.date || '') + '</span></span></div>';
+    }).join('') + '</div><p class="jy-tiny" style="margin-top:10px">自测结果只用于筛查和自我了解，不构成医学诊断。</p>';
+  }
+
+  var modal = document.getElementById('clear-modal');
+  document.getElementById('pv-clear').addEventListener('click', function () { modal.classList.add('is-open'); });
+  function close() { modal.classList.remove('is-open'); }
+  document.getElementById('cm-close').addEventListener('click', close);
+  document.getElementById('cm-cancel').addEventListener('click', close);
+  modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+  document.getElementById('cm-ok').addEventListener('click', function () { J.clearAll(); location.reload(); });
+})();
 </script>
 </body>
 </html>

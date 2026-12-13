@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>练习 · 静一下心</title>
+<meta name="description" content="静一下心 · 一次只做一件事的轻量练习"/>
+<link rel="icon" href="logo/logo.svg" type="image/svg+xml"/>
+<link rel="stylesheet" href="assets/app.css"/>
+<script src="assets/core.js"></script>
+</head>
+<body class="jy-page">
+<div class="jy-ex-shell" style="padding-top:28px">
+
+  <div class="jy-ex-top">
+    <button class="jy-icon-btn" id="ex-exit" type="button" aria-label="退出练习" title="退出"></button>
+    <span class="jy-ex-title" id="ex-title">练习</span>
+    <div class="jy-ex-meta"><span id="ex-time-text">约 2 分钟</span></div>
+  </div>
+
+  <div class="jy-progress" role="progressbar" aria-label="练习进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <span id="ex-progress-fill" style="width:0%"></span>
+  </div>
+  <p class="jy-tiny" style="text-align:right;margin-top:6px">进度 <span id="ex-progress-text">0%</span></p>
+
+  <!-- 练习进行中 -->
+  <section id="ex-panel-running" style="margin-top:20px">
+    <div class="jy-ex-stage" id="ex-stage-host"></div>
+    <div style="display:flex;justify-content:center;gap:10px;margin-top:18px;flex-wrap:wrap">
+      <button class="jy-btn jy-btn-quiet" id="ex-restart" type="button"></button>
+      <button class="jy-btn jy-btn-quiet" id="ex-why-btn" type="button">为什么这个方法可能有帮助？</button>
+    </div>
+    <p class="jy-tiny jy-ex-footnote" style="text-align:center">可以随时退出，退出后不会要求你完成任何内容。</p>
+  </section>
+
+  <!-- 统一反馈页 -->
+  <section id="ex-panel-feedback" hidden>
+    <div class="jy-card jy-fade" style="padding:clamp(24px,5vw,40px);text-align:center">
+      <span class="jy-pill">练习完成</span>
+      <h1 class="jy-h2" style="margin-top:16px">现在感觉怎么样？</h1>
+      <p class="jy-muted" style="margin-top:8px" id="fb-duration">这次用了 2 分钟</p>
+      <div class="jy-feedback-grid" id="fb-grid" style="margin-top:26px"></div>
+      <p class="jy-tiny" style="margin-top:20px" id="fb-name"></p>
+      <p class="jy-tiny" style="margin-top:10px">只记录你的主观感受，不代表临床疗效。数据仅存在本设备。</p>
+    </div>
+  </section>
+
+  <!-- 完成收尾 -->
+  <section id="ex-panel-done" hidden>
+    <div class="jy-card jy-fade" style="padding:clamp(24px,5vw,40px);text-align:center">
+      <div style="width:56px;height:56px;border-radius:50%;background:var(--mint-100);color:var(--primary);display:grid;place-items:center;margin:0 auto 18px" id="dn-badge"></div>
+      <h1 class="jy-h2" id="dn-title">记下了</h1>
+      <p class="jy-lead" style="margin-top:10px" id="dn-desc"></p>
+      <div class="jy-btn-row" style="justify-content:center;margin-top:28px">
+        <button class="jy-btn jy-btn-primary" id="dn-home" type="button">回到首页</button>
+        <button class="jy-btn jy-btn-ghost" id="dn-again" type="button">再做一次</button>
+        <button class="jy-btn jy-btn-quiet" id="dn-other" type="button">换个练习</button>
+        <button class="jy-btn jy-btn-quiet" id="dn-alt" type="button" hidden>换一个温和的</button>
+      </div>
+      <button class="jy-btn jy-btn-quiet" id="dn-why" type="button" style="margin-top:12px">为什么这个方法可能有帮助？</button>
+    </div>
+  </section>
+
+</div>
+
+<!-- 科学依据弹层 -->
+<div class="jy-modal" id="why-modal" role="dialog" aria-modal="true" aria-labelledby="why-title">
+  <div class="jy-modal-card">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px">
+      <span class="jy-tile-icon" id="why-icon"></span>
+      <h2 class="jy-h3" id="why-title" style="flex:1"></h2>
+      <button class="jy-icon-btn" id="why-close" type="button" aria-label="关闭"></button>
+    </div>
+    <div id="why-body"></div>
+  </div>
+</div>
+
+<script>
+  // 顶栏图标与弹层图标（内联 SVG，无字体依赖）
+  document.getElementById('ex-exit').innerHTML = JY21.icon('close', 20);
+  document.getElementById('ex-restart').innerHTML = JY21.icon('restart', 17) + ' 重新开始';
+  document.getElementById('why-close').innerHTML = JY21.icon('close', 20);
+  document.getElementById('why-icon').innerHTML = JY21.icon('info', 22);
+  document.getElementById('dn-badge').innerHTML = JY21.icon('check', 28);
+</script>
+<script src="assets/exercise.js"></script>
+</body>
+</html>

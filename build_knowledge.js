@@ -22,7 +22,7 @@ const articles = JSON.stringify(ARTICLES.map(a => ({ ...a, related: a.related ? 
 const NAV = `<aside class="jy-sidebar fixed left-0 top-0 h-screen w-72 bg-surface-container-lowest/80 backdrop-blur-xl z-50 flex flex-col justify-between p-container-padding shadow-[0_1px_12px_rgba(28,107,80,0.05)]">
   <div class="flex flex-col gap-stack-gap">
     <div class="flex items-center gap-stack-gap px-card-inner-padding py-2">
-      <img alt="静一下心 品牌标志" class="h-8 w-auto object-contain" src="assets/logo.png"/>
+      <img alt="静一下心 品牌标志" class="h-8 w-auto object-contain" src="logo/logo.svg"/>
       <div class="flex flex-col"><span class="font-headline-md text-body-lg text-primary tracking-tight font-semibold">静一下心</span><span class="font-label-md text-label-md text-on-surface-variant opacity-80 text-[12px] leading-tight">科学缓解焦虑</span></div>
     </div>
     <div class="h-[1px] w-full bg-surface-container-high/60 my-1"></div>
@@ -48,7 +48,7 @@ const NAV = `<aside class="jy-sidebar fixed left-0 top-0 h-screen w-72 bg-surfac
 
 const HEADER = `<header class="jy-header fixed top-0 left-72 right-0 h-16 bg-surface/75 backdrop-blur-xl shadow-[0_1px_8px_rgba(28,107,80,0.03)] z-40 flex items-center justify-between px-section-gap">
   <div class="flex items-center gap-stack-gap">
-    <img alt="静一下心 品牌标志" class="h-8 w-auto object-contain" src="assets/logo.png"/>
+    <img alt="静一下心 品牌标志" class="h-8 w-auto object-contain" src="logo/logo.svg"/>
     <span class="font-headline-md text-body-md text-on-surface font-medium hidden sm:inline">静一下心</span>
   </div>
   <div class="flex items-center gap-4">
@@ -62,7 +62,7 @@ const tpl = `<!DOCTYPE html>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>静一下心 · 焦虑知识库</title>
-<link rel="icon" href="assets/logo.png"/>
+<link rel="icon" href="logo/logo.svg"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
