@@ -256,8 +256,8 @@ a.jy-list-item:hover { border-color: var(--mint-200); transform: translateX(3px)
 .jy-list-item .jy-tile-icon { width: 38px; height: 38px; border-radius: 12px; flex-shrink: 0; }
 .jy-list-item .jy-tile-icon svg { width: 20px; height: 20px; }
 .jy-list-main { flex: 1; min-width: 0; }
-.jy-list-title { font-size: 15px; font-weight: 700; }
-.jy-list-sub { font-size: 13px; color: var(--ink-muted); }
+.jy-list-title { display: block; font-size: 15px; font-weight: 700; line-height: 1.5; }
+.jy-list-sub { display: block; font-size: 13px; color: var(--ink-muted); line-height: 1.6; }
 
 /* 空状态 */
 .jy-empty { text-align: center; padding: 38px 20px; color: var(--ink-muted); }
@@ -399,6 +399,26 @@ a.jy-list-item:hover { border-color: var(--mint-200); transform: translateX(3px)
 .jy-legacy [class*="ml-72"], .jy-legacy [class*="lg:ml-72"] { margin-left: 0 !important; }
 .jy-legacy main { padding-left: 20px !important; padding-right: 20px !important; }
 .jy-legacy-body { width: min(100% - 40px, var(--shell)); margin-inline: auto; padding-top: 28px; }
+
+/* ---------- 自测页组件 ---------- */
+.jy-quiz-q {
+  background: var(--paper); border: 1px solid var(--line-soft);
+  border-radius: var(--r-md); padding: 20px 22px;
+}
+.jy-quiz-num { color: var(--primary); font-weight: 700; margin-right: 8px; }
+.jy-quiz-text { font-size: 15px; font-weight: 600; line-height: 1.6; }
+.jy-quiz-opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.jy-opt {
+  min-height: 42px; padding: 0 17px; border-radius: var(--r-pill);
+  background: var(--paper-soft); border: 1px solid var(--line);
+  color: var(--ink-soft); font-size: 13px; font-weight: 600;
+  transition: transform .18s, background .18s, border-color .18s, color .18s;
+}
+.jy-opt:hover { border-color: var(--primary-container); transform: translateY(-2px); }
+.jy-opt.is-picked { background: var(--primary); border-color: var(--primary); color: #fff; }
+.jy-score { font-size: clamp(48px, 9vw, 72px); font-weight: 700; letter-spacing: -.05em; color: var(--primary); line-height: 1.1; }
+.jy-score-max { font-size: 18px; font-weight: 600; color: var(--ink-muted); letter-spacing: 0; }
+.jy-safety-box { background: #fbf1ec; border: 1px solid #f0d9cc; border-radius: var(--r-md); padding: 18px; }
 
 /* 页脚 */
 .jy-footer { margin-top: 56px; padding: 26px 0 10px; border-top: 1px solid var(--line-soft); }
